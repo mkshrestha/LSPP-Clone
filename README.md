@@ -1,97 +1,76 @@
-# LSPP Clone — Leapfrog Student Partnership Program
+# LSPP Website Management System
 
-A pixel-close frontend clone of the **Leapfrog Student Partnership Program (LSPP)** website, built using **React**, **TypeScript**, and **Tailwind CSS**.
+A full-stack web application developed for the **Leapfrog Student Partnership Program (LSPP)**.
 
-This project recreates the original design and user experience of the official LSPP website while following modern frontend development practices and component-based architecture.
+This project extends the original LSPP website by integrating a backend using **Node.js**, **Express.js**, and **MongoDB**. The public website dynamically fetches data from the database, while a secure admin dashboard allows administrators to manage website content through CRUD operations.
 
-## Demo
+---
 
-Original Website: https://studentpartner.lftechnology.com/
+## Original Website
+
+https://studentpartner.lftechnology.com/
+
+---
+
+## Project Overview
+
+The project consists of two main parts:
+
+### Public Website
+
+A responsive website where visitors can view information about the LSPP program, mentors, student partners, resources, highlights, and testimonials.
+
+### Admin Dashboard
+
+A protected dashboard where administrators can add, update, and delete website content.
+
+CRUD operations are implemented for:
+
+- Mentors
+- Student Partners
+- Resources
+- Highlights
+- Testimonials
 
 ---
 
 ## Features
 
-* Responsive and mobile-friendly design
-* Component-based architecture
-* Smooth scrolling navigation
-* Interactive UI sections
-* Reusable UI components
-* Type-safe development with TypeScript
-* Utility-first styling using Tailwind CSS
-* Optimized development workflow with Vite
+- Responsive public LSPP website
+- Secure admin login using JWT authentication
+- Protected admin dashboard
+- Full CRUD operations for:
+  - Mentors
+  - Student Partners
+  - Resources
+  - Highlights
+  - Testimonials
+- MongoDB database integration (local or Atlas)
+- RESTful API using Express.js
+- Dynamic data fetching with Axios
 
 ---
 
 ## Tech Stack
 
-| Technology      | Purpose                         |
-| --------------- | ------------------------------- |
-| React           | Frontend Library                |
-| TypeScript      | Static Typing                   |
-| Vite            | Build Tool & Development Server |
-| Tailwind CSS v3 | Styling Framework               |
-| Google Fonts    | Typography (Poppins & Inter)    |
+### Frontend
 
----
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Axios
+- React Router
 
-## Getting Started
+### Backend
 
-### Prerequisites
-
-Ensure you have the following installed:
-
-* Node.js (v18 or higher recommended)
-* npm or yarn
-
-### Installation
-
-Clone the repository:
-
-```bash
-git clone <repository-url>
-cd lspp
-```
-
-Install dependencies:
-
-```bash
-npm install
-```
-
-Start the development server:
-
-```bash
-npm run dev
-```
-
-The application will be available at:
-
-```text
-http://localhost:5173
-```
-
----
-
-## Available Scripts
-
-### Start Development Server
-
-```bash
-npm run dev
-```
-
-### Build for Production
-
-```bash
-npm run build
-```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
+- Node.js
+- Express.js
+- MongoDB
+- Mongoose
+- JWT Authentication
+- bcryptjs
+- Multer (for image uploads)
 
 ---
 
@@ -99,127 +78,214 @@ npm run preview
 
 ```text
 lspp/
-├── public/
-│   └── images/
-│       ├── hero/              # Hero section assets
-│       ├── highlights/        # Gallery and highlight images
-│       ├── mentors/           # Mentor and partner images
-│       ├── resources/         # Resource section assets
-│       ├── students/          # Student-related images
-│       └── testimonials/      # Testimonial profile images
 │
-├── src/
-│   │
-│   ├── components/
-│   │   ├── layout/
-│   │   │   ├── Footer.tsx
-│   │   │   └── Navbar.tsx
-│   │   │
-│   │   ├── sections/
-│   │   │   ├── About.tsx
-│   │   │   ├── Careers.tsx
-│   │   │   ├── Contributions.tsx
-│   │   │   ├── FAQ.tsx
-│   │   │   ├── Hero.tsx
-│   │   │   ├── Highlights.tsx
-│   │   │   ├── Newsletter.tsx
-│   │   │   ├── PartnersMentors.tsx
-│   │   │   ├── Perks.tsx
-│   │   │   ├── Resources.tsx
-│   │   │   ├── Stats.tsx
-│   │   │   └── Testimonials.tsx
-│   │   │
-│   │   └── ui/
-│   │       ├── Badge.tsx
-│   │       ├── Button.tsx
-│   │       └── SectionHeader.tsx
-│   │
-│   ├── constants/
-│   │   ├── navLinks.ts
-│   │   ├── perks.ts
-│   │   ├── siteConfig.ts
-│   │   └── testimonials.ts
-│   │
-│   ├── hooks/
-│   │   ├── useCountUp.ts
-│   │   ├── useInView.ts
-│   │   ├── useLightbox.ts
-│   │   ├── useScrollSpy.ts
+├── frontend/
+│   ├── public/
+│   ├── src/
+│   │   ├── api/
+│   │   ├── components/
+│   │   │   ├── public/
+│   │   │   ├── admin/
+│   │   │   ├── layout/
+│   │   │   └── ui/
+│   │   ├── pages/
+│   │   │   ├── admin/
+│   │   │   ├── auth/
+│   │   │   └── public/
+│   │   ├── services/
+│   │   ├── hooks/
+│   │   ├── constants/
 │   │   └── ...
-│   │
-│   ├── styles/
-│   │   └── index.css
-│   │
-│   ├── types/
-│   │   └── index.ts
-│   │
-│   ├── App.tsx
-│   └── main.tsx
+│   └── package.json
 │
-├── package.json
-├── tailwind.config.js
-├── tsconfig.json
-├── vite.config.ts
+├── backend/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── repositories/
+│   ├── routes/
+│   ├── services/
+│   ├── uploads/
+│   ├── server.js
+│   └── package.json
+│
 └── README.md
 ```
 
 ---
 
-## Customization
+## Installation
 
-### Updating Colors and Typography
+### Prerequisites
 
-Modify the Tailwind configuration file:
+Make sure you have the following installed:
 
-```text
-tailwind.config.js
+- Node.js (v18 or higher)
+- npm
+- MongoDB (running locally or a MongoDB Atlas account)
+
+### Clone the Repository
+
+```bash
+git clone <repository-url>
+cd lspp
 ```
 
-Update font imports in:
+### Install Frontend Dependencies
 
-```text
-index.html
+```bash
+cd frontend
+npm install
+```
+
+### Install Backend Dependencies
+
+```bash
+cd ../backend
+npm install
 ```
 
 ---
 
-### Updating Website Content
+## Environment Variables
 
-Most textual content is stored inside:
+Create a `.env` file inside the `backend` folder:
 
-```text
-src/constants/
+```env
+PORT=5000
+MONGO_URI=mongodb://localhost:27017/lspp
+JWT_SECRET=your_secret_key_here
+ADMIN_EMAIL=admin@lspp.com
+ADMIN_PASSWORD=admin123
 ```
-
-Update navigation items, perks, testimonials, and other static content without modifying the components.
 
 ---
 
-### Replacing Images
+## Running the Project
 
-All publicly accessible images are stored inside:
+### Start the Backend
 
-```text
-public/images/
+```bash
+cd backend
+npm run dev
 ```
 
-Replace or add assets in the appropriate subdirectories and update their paths inside the corresponding components.
+The backend server runs on:
+```text
+http://localhost:5000
+```
+
+### Start the Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm run dev
+```
+
+The frontend development server runs on:
+```text
+http://localhost:5173
+```
 
 ---
 
-### Updating External Links
+## Default Admin Login
 
-Update external URLs and site-wide configurations in:
+Use the following credentials to access the admin dashboard:
 
+**Login URL**
 ```text
-src/constants/siteConfig.ts
+http://localhost:5173/login
 ```
+
+**Email**
+```text
+admin@lspp.com
+```
+
+**Password**
+```text
+admin123
+```
+
+---
+
+## API Endpoints
+
+### Authentication
+
+| Method | Endpoint | Description |
+| ------ | ---------------- | ----------- |
+| POST | `/api/auth/login` | Login and obtain JWT token |
+
+### Mentors
+
+| Method | Endpoint | Description |
+| ------ | ---------------------- | ----------- |
+| GET | `/api/mentors` | Get all mentors |
+| POST | `/api/mentors` | Create a mentor (Admin only, image upload) |
+| PUT | `/api/mentors/:id` | Update a mentor (Admin only, image upload) |
+| DELETE | `/api/mentors/:id` | Delete a mentor (Admin only) |
+
+### Students
+
+| Method | Endpoint | Description |
+| ------ | ----------------------- | ----------- |
+| GET | `/api/students` | Get all student partners |
+| POST | `/api/students` | Create a student partner (Admin only, image upload) |
+| PUT | `/api/students/:id` | Update a student partner (Admin only, image upload) |
+| DELETE | `/api/students/:id` | Delete a student partner (Admin only) |
+
+### Resources
+
+| Method | Endpoint | Description |
+| ------ | ------------------------ | ----------- |
+| GET | `/api/resources` | Get all resources |
+| POST | `/api/resources` | Create a resource (Admin only, image upload) |
+| PUT | `/api/resources/:id` | Update a resource (Admin only, image upload) |
+| DELETE | `/api/resources/:id` | Delete a resource (Admin only) |
+
+### Highlights
+
+| Method | Endpoint | Description |
+| ------ | ------------------------- | ----------- |
+| GET | `/api/highlights` | Get all highlights |
+| POST | `/api/highlights` | Create a highlight (Admin only, image upload) |
+| PUT | `/api/highlights/:id` | Update a highlight (Admin only, image upload) |
+| DELETE | `/api/highlights/:id` | Delete a highlight (Admin only) |
+
+### Testimonials
+
+| Method | Endpoint | Description |
+| ------ | ---------------------------- | ----------- |
+| GET | `/api/testimonials` | Get all testimonials |
+| POST | `/api/testimonials` | Create a testimonial (Admin only, image upload) |
+| PUT | `/api/testimonials/:id` | Update a testimonial (Admin only, image upload) |
+| DELETE | `/api/testimonials/:id` | Delete a testimonial (Admin only) |
+
+---
+
+## Database
+
+The project uses **MongoDB** for data storage.
+
+Collections:
+
+- admins
+- mentors
+- students
+- resources
+- highlights
+- testimonials
 
 ---
 
 ## License
 
-This project is intended for educational and learning purposes only.
+This project was developed for educational purposes as part of a web development assignment.
 
 All original branding, assets, and content belong to their respective owners.
 
@@ -227,8 +293,10 @@ All original branding, assets, and content belong to their respective owners.
 
 ## Acknowledgements
 
-* Leapfrog Technology
-* Leapfrog Student Partnership Program
-* React
-* Tailwind CSS
-* Vite
+- Leapfrog Technology
+- Leapfrog Student Partnership Program
+- React
+- Express.js
+- MongoDB
+- Tailwind CSS
+- Vite
